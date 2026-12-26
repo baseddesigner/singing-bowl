@@ -1,0 +1,76 @@
+@import '@fontsource-variable/amarna/wght.css';
+/* Amarna's 1 reads as a capital I, so figures come from Ysabeau. */
+@font-face{ font-family:'Figures'; src:url('./fonts/ysabeau-figures.woff2') format('woff2'); font-weight:1 1000; font-display:swap; unicode-range:U+30-39 }
+:root{ --bg:#d3d9da; --ink:#1c272d; --pad:clamp(20px,3.2vw,52px); --quiet:1; }
+*{ box-sizing:border-box; margin:0 }
+html{ background:var(--bg); scroll-snap-type:y proximity; scrollbar-width:none; -webkit-text-size-adjust:100% }
+html::-webkit-scrollbar{ display:none }
+body{ color:var(--ink); font:400 clamp(16px,1.12vw,19px)/1.42 'Figures','Amarna Variable',sans-serif; font-variant-numeric:lining-nums; overflow-x:clip; -webkit-font-smoothing:antialiased }
+button,a{ color:inherit; font:inherit }
+button{ background:none; border:0; padding:0; cursor:pointer; touch-action:manipulation }
+:focus-visible{ outline:2px solid currentColor; outline-offset:5px; border-radius:4px }
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+
+.back{ position:absolute; inset:0 0 auto; height:100svh; z-index:0; pointer-events:none; overflow:clip }
+.headline{ position:absolute; left:0; right:0; top:clamp(84px,11.5svh,150px); text-align:center; font-size:min(8.6vw,17svh); line-height:1; letter-spacing:-.03em; font-weight:400; white-space:nowrap }
+.headline span{ display:inline-block }
+.headline .w{ display:block }
+#stage{ position:fixed; inset:0; width:100%; height:100%; z-index:1; pointer-events:none }
+#hit{ position:fixed; left:0; top:0; z-index:2; border-radius:50%; touch-action:pan-y; cursor:none; outline-offset:0; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none }
+#hit.circling{ touch-action:none }
+#hit:focus-visible{ border-radius:50% }
+
+header{ position:fixed; inset:0 0 auto; z-index:4; display:flex; justify-content:space-between; padding:calc(var(--pad)*.6) var(--pad); font-weight:400; pointer-events:none }
+header>*{ pointer-events:auto; text-decoration:none; padding:10px 0 }
+main{ position:relative; z-index:3; pointer-events:none }
+main :is(button,a){ pointer-events:auto }
+section{ position:relative; min-height:100svh; scroll-snap-align:start; padding:clamp(84px,12svh,130px) var(--pad) var(--pad); display:flex }
+h2{ font-size:clamp(38px,4.2vw,72px); line-height:1; letter-spacing:-.022em; font-weight:400; text-wrap:balance; margin-bottom:.32em }
+.copy{ max-width:min(43vw,620px) }
+.copy p{ max-width:25em; text-wrap:pretty }
+header,.copy,.cue,footer{ transition:opacity .9s ease }
+
+.s-hero{ align-items:flex-end }
+.cue{ max-width:17em; text-wrap:pretty }
+.s-rim{ align-items:flex-end }
+.s-notes{ align-items:center }
+.s-sit{ flex-direction:column; justify-content:space-between; gap:40px }
+
+.notes{ margin-top:clamp(18px,3svh,34px); display:grid; gap:2px; max-width:500px }
+.notes button{ display:grid; grid-template-columns:58px 1fr; align-items:center; gap:18px; text-align:left; padding:7px 0; transition:opacity .3s }
+.notes svg{ width:58px; height:58px; overflow:visible; fill:none; stroke:currentColor; stroke-width:1.5 }
+.notes svg circle{ opacity:.3; stroke-width:1.2 }
+.notes b{ display:block; font-size:1.18em; font-weight:500; line-height:1.15; font-variant-numeric:lining-nums tabular-nums }
+.notes svg{ transition:opacity .3s }
+.notes.solo button:not([aria-pressed=true]) svg{ opacity:.45 }
+.notes button[aria-pressed=true] svg{ stroke-width:2.6 }
+.text[hidden]{ display:block; visibility:hidden }
+.text{ text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:1px; padding:10px 0; margin-top:6px }
+.times{ display:flex; flex-wrap:wrap; gap:10px; margin-top:28px }
+.times button{ box-shadow:inset 0 0 0 1px currentColor; padding:.72em 1.25em .78em; border-radius:99px; transition:transform .16s ease-out }
+.times button:active{ transform:scale(.97) }
+footer{ max-width:27em; font-size:max(15px,.82em); text-wrap:pretty }
+footer a{ text-underline-offset:.18em; text-decoration-thickness:1px }
+
+#status{ position:fixed; left:50%; top:calc(var(--pad)*.6 + 10px); translate:-50% 0; z-index:4; white-space:nowrap; pointer-events:none; opacity:0; transition:opacity .8s; font-variant-numeric:lining-nums tabular-nums }
+#status.on{ opacity:1 }
+#end{ position:fixed; left:50%; bottom:calc(var(--pad)*.7); translate:-50% 0; z-index:6; padding:12px 20px; font-weight:600; opacity:0; visibility:hidden; transition:opacity .6s }
+.sitting #end{ visibility:visible }
+.sitting.stir #end, .sitting #end:focus-visible{ opacity:1 }
+.sitting :is(header,.copy,footer){ opacity:0; pointer-events:none; visibility:hidden; transition:opacity .9s,visibility 0s .9s }
+.sitting{ overflow:hidden; cursor:none }
+.sitting.stir{ cursor:auto }
+@media (hover:hover){ .notes button:hover b{ text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:1px } .notes.solo button:hover svg{ opacity:1 } }
+
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .headline{ font-size:13vw; top:max(96px,17svh) }
+  .copy{ max-width:34em }
+  .cue{ max-width:20em; padding-right:12vw; margin-bottom:7svh }
+  .s-rim,.s-sit{ align-items:flex-start }
+  .s-notes{ align-items:flex-end; padding-bottom:calc(var(--pad) + env(safe-area-inset-bottom)) }
+  .s-notes h2{ font-size:34px }
+  .notes{ margin-top:12px } .notes button{ padding:3px 0; gap:14px; grid-template-columns:40px 1fr } .notes svg{ width:40px; height:40px }
+  .notes b{ font-size:1.1em } .s-notes .copy{ font-size:16px; line-height:1.34 }
+  #status{ left:var(--pad); translate:none } .name{ transition:opacity .4s } body:has(#status.on) .name{ opacity:0 }
+}
+@media (prefers-reduced-motion:reduce){ html{ scroll-snap-type:none } *{ transition-duration:.01ms!important } }

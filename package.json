@@ -1,0 +1,26 @@
+{
+  "name": "the-long-note",
+  "version": "1.0.0",
+  "description": "A calm singing bowl you can play in your browser.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:audio": "python3 tools/audio/verify.py webkit"
+  },
+  "author": "baseddesigner",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/amarna": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "vite": "^8.4.6"
+  },
+  "repository": {
+    "url": "git+https://github.com/baseddesigner/singing-bowl.git",
+    "type": "git"
+  },
+  "private": true
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Long Note: a singing bowl you can play</title>
+<meta name="claude:search" content="A calm interactive singing bowl. Strike a hammered bronze bowl or circle its rim with a mallet and hear a real recording while water ripples inside it. Includes a look at its four notes and a timed sitting of one, three or five minutes. Also known as a Tibetan or Himalayan singing bowl, sound bath or meditation timer.">
+<meta name="description" content="A calm singing bowl you can play in your browser. Strike it, circle the rim, and listen until the sound is gone.">
+<meta property="og:title" content="The Long Note: a singing bowl you can play">
+<meta property="og:description" content="Strike it, circle the rim, and listen until the sound is gone.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#d3d9da">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<div class="back" aria-hidden="true"><p class="headline"></p></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<button id="hit" type="button" aria-label="Singing bowl. Press Space to strike it, or hold the right arrow key to circle the rim."></button>
+
+<header>
+  <a href="#top" class="name">The Long Note</a>
+  <button id="mute" type="button" aria-pressed="false">Sound on</button>
+</header>
+
+<main id="top">
+  <section class="s-hero" data-scene="0">
+    <h1 class="sr">Stay until it ends</h1>
+    <p class="cue">Hit the bowl and listen until you can’t hear it any more. Hold before you let go to hit it harder.</p>
+  </section>
+
+  <section class="s-rim" data-scene="1">
+    <div class="copy">
+      <h2>Now make it sing</h2>
+      <p>Press the mallet to the rim and keep circling. It takes a turn or two to wake up, then the whole bowl joins in.</p>
+    </div>
+  </section>
+
+  <section class="s-notes" data-scene="2">
+    <div class="copy">
+      <h2>One strike, four notes</h2>
+      <p>The rim bends in several shapes at once, each with its own pitch. No hand-beaten rim is perfectly round, so every pitch comes out as two, slightly apart. The gap between them is the pulse you hear.</p>
+      <div class="notes" role="group" aria-label="Listen to one note at a time"></div>
+      <button type="button" id="all" class="text" hidden>Hear all four together</button>
+    </div>
+  </section>
+
+  <section class="s-sit" data-scene="3">
+    <div class="copy">
+      <h2>Sit with it</h2>
+      <p>The bowl is struck for you. Everything else leaves the screen until the time is up.</p>
+      <div class="times">
+        <button type="button" data-min="1">1 minute</button>
+        <button type="button" data-min="3">3 minutes</button>
+        <button type="button" data-min="5">5 minutes</button>
+      </div>
+    </div>
+    <footer>What you hear is one real bowl, <a href="https://bigsoundbank.com/tibetan-bowl-struck-s1110.html">struck</a> and <a href="https://bigsoundbank.com/tibetan-bowl-singing-s1109.html">circled</a>, recorded by Joseph Sardin and given to the public domain. The bowl on screen moves to its measured pitches.</footer>
+  </section>
+</main>
+
+<p id="status" role="status"></p>
+<button id="end" type="button">End session</button>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
